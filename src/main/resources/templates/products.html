@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Products</title>
+</head>
+<body>
+
+<h1>Danh sách sản phẩm</h1>
+
+<a th:href="@{/products/add}">➕ Thêm sản phẩm</a>
+
+<br><br>
+
+<table border="1">
+
+    <tr>
+        <th>ID</th>
+        <th>Tên</th>
+        <th>Giá</th>
+        <th>Chi tiết</th>
+    </tr>
+
+    <tr th:each="p : ${products}">
+
+        <td th:text="${p.id}"></td>
+
+        <td th:text="${p.name}"></td>
+
+        <td th:text="${p.price}"></td>
+
+        <td>
+
+            <a th:href="@{/products/{id}(id=${p.id})}">
+
+                Xem
+
+            </a>
+
+        </td>
+
+    </tr>
+
+</table>
+
+</body>
+</html>
